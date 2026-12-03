@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, IBM_Plex_Mono, Jost, Playfair_Display } from "next/font/google";
+import { AvisoIndisponibilidade } from "@/components/aviso-indisponibilidade";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -37,7 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${cormorant.variable} ${playfair.variable} ${jost.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <AvisoIndisponibilidade />
+        <div inert className="flex min-h-full flex-1 flex-col">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
